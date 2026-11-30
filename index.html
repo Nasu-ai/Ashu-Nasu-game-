@@ -1,50 +1,336 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#e94f91"><title>Ashu Nasu ❤️ Live Truth or Dare</title>
-<style>
-:root{--pink:#e94f91;--deep:#a72d68;--pale:#fff0f6;--ink:#49263a;--muted:#987487}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#ffe0ed,transparent 35%),linear-gradient(145deg,#fff8fb,#ffeaf3);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding:18px}.wrap{max-width:520px;margin:auto}.hero{text-align:center;padding:18px 10px 12px}.heart{font-size:38px}.hero h1{margin:3px 0;color:var(--deep);font-size:clamp(28px,8vw,40px);letter-spacing:1px}.sub{color:var(--muted);font-size:13px}.card{background:#ffffffed;border:1px solid #f8c8dc;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 10px 30px #a72d6810}.hidden{display:none!important}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:14px;border:1px solid #efbfd3;border-radius:13px;background:#fff;font-size:16px;color:var(--ink)}button{border:0;border-radius:14px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--pink);color:white;width:100%;margin-top:10px}button.secondary{background:#fff0f6;color:var(--deep);border:1px solid #f4c1d6}button:disabled{opacity:.5}.row{display:flex;gap:10px}.row>*{flex:1}.pill{display:inline-block;background:#ffe4ef;color:var(--deep);padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}.players{display:flex;justify-content:space-around;text-align:center;padding:10px}.player{background:#fff3f8;border-radius:15px;padding:12px;min-width:42%;font-weight:800}.score{font-size:24px;color:var(--deep)}.challenge{text-align:center;padding:22px 12px;background:linear-gradient(140deg,#fff0f6,#fff);border-radius:18px;border:1px dashed #eaa1c1;min-height:150px;display:grid;align-content:center;gap:10px}.challenge h2{margin:0;color:var(--deep);font-size:24px}.challenge p{font-size:19px;margin:0;line-height:1.45}.tiny{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:13px;color:var(--muted);text-align:center;margin:8px}.roomcode{font-size:27px;letter-spacing:5px;font-weight:900;color:var(--deep);text-align:center}.footer{text-align:center;color:#a78396;font-size:11px;padding:18px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashu Nasu - Couples Truth or Dare Live</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Hind+Madurai:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Hind Madurai', sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fecdd3 100%);
+            min-height: 100vh;
+        }
+        .title-font {
+            font-family: 'Fredoka', 'Hind Madurai', cursive, sans-serif;
+        }
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 255, 255, 0.35);
+            animation: floatUp 10s infinite linear;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 35px -5px rgba(225, 29, 72, 0.25);
+        }
+        .btn-gradient-pink {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.35);
+        }
+        .btn-gradient-purple {
+            background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.35);
+        }
+        .pulse-glow {
+            animation: pulseGlow 1.8s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(244, 63, 94, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(244, 63, 94, 0.9); }
+        }
+    </style>
 </head>
-<body><main class="wrap">
-<header class="hero"><div class="heart">💗</div><h1>ASHU NASU</h1><div class="sub">LIVE COUPLES TRUTH OR DARE · TWO PHONES</div></header>
-<section id="setup" class="card">
- <div class="pill">STEP 1 · PLAYER</div><label>Choose your name / உன் பெயர்</label><select id="player"><option value="Ashu">👸 Ashu</option><option value="Nasu">🤴 Nasu</option></select>
- <div class="row"><button id="create">Create Room</button><button id="showJoin" class="secondary">Join Room</button></div>
- <div id="joinBox" class="hidden"><label>Room code / Room code</label><input id="roomInput" maxlength="6" placeholder="6-letter code" autocapitalize="characters"><button id="join">Join Live Game</button></div>
- <p class="tiny">One person creates a room and shares the 6-letter code. The other person joins from their own phone. Both need internet.</p>
-</section>
-<section id="game" class="hidden">
- <div class="card"><div class="pill">LIVE ROOM</div><div class="roomcode" id="roomCode">------</div><button class="secondary" id="copy">Copy room code</button><div class="status" id="liveStatus">Connecting…</div>
- <div class="players"><div class="player">👸 Ashu<div class="score" id="ashuScore">0</div><small class="tiny">points</small></div><div class="player">🤴 Nasu<div class="score" id="nasuScore">0</div><small class="tiny">points</small></div></div>
- <div class="status" id="turnText">Waiting for both players…</div></div>
- <div class="card"><div class="row"><button id="truth" class="secondary">💗 TRUTH</button><button id="dare">🔥 DARE</button></div>
- <div class="challenge" style="margin-top:14px"><span class="pill" id="kind">YOUR CHALLENGE</span><h2 id="challengeTitle">Ready, couple?</h2><p id="challengeText">Choose Truth or Dare when both players have joined.</p></div>
- <label for="answer">Your answer / பதில்</label><input id="answer" maxlength="240" placeholder="Type your answer here…"><button id="sendAnswer" class="secondary">💌 Send answer to partner</button><div class="tiny" id="answerView">No answer yet.</div><button id="done">✅ Completed! +1 point</button><button id="skip" class="secondary">Skip challenge</button>
- </div>
- <button id="leave" class="secondary">Leave room</button>
-</section>
-<div class="footer">Made with ❤️ for Ashu & Nasu · Play respectfully. Either player can skip any challenge.</div>
-</main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-// 1) Replace these values with your Firebase project's Web App config.
-const firebaseConfig={apiKey:"AIzaSyA2VpkzXwqE2qeX9nx4rbgKFwuP8Lw-VZw",authDomain:"ashu-nasu.firebaseapp.com",databaseURL:"https://ashu-nasu-default-rtdb.europe-west1.firebasedatabase.app",projectId:"ashu-nasu",storageBucket:"ashu-nasu.firebasestorage.app",messagingSenderId:"463114857275",appId:"1:463114857275:web:c18829216d0ab2124ca51e"};
-const truth=["Enna first time paathappo unakku enna thonuchu?","Enkitta unakku romba pudicha quality enna?","Namma best memory yethu?","Enna pathi nee sollatha oru cute secret enna?","En mela eppo romba miss aachu?","Namma future life epdi irukkanum?","En kooda spend panna perfect date epdi irukkum?","Enna paatha udane unakku sirippu varra reason enna?","Namma rendu perukkum common-a irukkura habit enna?","Enakku nee solla ninaikkira oru vaarthai enna?"];
-const dare=["30 seconds romantic-ah propose pannu!","Oru cute voice note send pannu!","Partner pathi 3 cute things sollu!","20 seconds funny dance aadu!","Partner-ku oru pudhu romantic nickname vai!","Oru flying kiss kudu!","Ungaloda favourite couple memory-a act panni kaatu!","Partner-a sirikka vaikka 15 seconds try pannu!","Oru love song line hum pannu!","Partner-ku oru sweet compliment sollu!"];
-let db,roomRef,roomCode='',myName='',roomData=null,joined=false;
-const $=id=>document.getElementById(id);const show=(id,on)=>$(id).classList.toggle('hidden',!on);
-function configReady(){return firebaseConfig.apiKey!=="PASTE_API_KEY"&&firebaseConfig.databaseURL!=="PASTE_DATABASE_URL"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID"}
-function init(){if(!configReady()){ $('liveStatus').textContent='Firebase setup needed — follow README.txt';return false}if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();return true}
-async function auth(){if(!firebase.auth().currentUser)await firebase.auth().signInAnonymously()}
-function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-async function startRoom(create,entered=''){
- if(!init()){alert('First connect Firebase config. See README.txt.');return}
- myName=$('player').value;await auth();roomCode=create?code():entered.trim().toUpperCase();roomRef=db.ref('rooms/'+roomCode);
- if(create){const snap=await roomRef.get();if(snap.exists())return startRoom(true);await roomRef.set({createdAt:Date.now(),players:{[myName]:{uid:firebase.auth().currentUser.uid,joinedAt:Date.now()}},scores:{Ashu:0,Nasu:0},turn:'Ashu',challenge:{type:'',text:'Both players join to start!',by:''}})}
- else{const snap=await roomRef.get();if(!snap.exists()){alert('Room not found. Check the code.');return}const data=snap.val();if(data.players&&data.players[myName]&&data.players[myName].uid!==firebase.auth().currentUser.uid){alert(myName+' already joined this room. Choose the other player name.');return}await roomRef.child('players/'+myName).set({uid:firebase.auth().currentUser.uid,joinedAt:Date.now()})}
- joined=true;show('setup',false);show('game',true);$('roomCode').textContent=roomCode;roomRef.on('value',snap=>{roomData=snap.val();if(!roomData)return;const p=roomData.players||{};const both=p.Ashu&&p.Nasu;$('liveStatus').textContent=both?'🟢 Both players connected':'🟡 Waiting for '+(!p.Ashu?'Ashu':'Nasu')+' to join';$('ashuScore').textContent=(roomData.scores||{}).Ashu||0;$('nasuScore').textContent=(roomData.scores||{}).Nasu||0;$('turnText').textContent='Current turn: '+(roomData.turn||'Ashu')+' · '+(roomData.turn===myName?'Your turn':'Partner’s turn');const c=roomData.challenge||{};$('kind').textContent=c.type||'YOUR CHALLENGE';$('challengeTitle').textContent=c.type==='TRUTH'?'💗 TRUTH':c.type==='DARE'?'🔥 DARE':'READY?';$('challengeText').textContent=c.text||'Choose Truth or Dare!';$('answerView').textContent=c.answerBy?'💌 '+c.answerBy+': '+c.answer:'No answer yet.';$('done').disabled=!both;$('truth').disabled=!both;$('dare').disabled=!both;});
-}
-async function choose(type){if(!roomData||!roomData.players?.Ashu||!roomData.players?.Nasu){alert('Wait for both players to join.');return}if(roomData.turn!==myName){alert('Partner turn! Wait for your turn.');return}const arr=type==='TRUTH'?truth:dare;const text=arr[Math.floor(Math.random()*arr.length)];await roomRef.update({challenge:{type,text,by:myName,at:Date.now(),answer:'',answerBy:''},turn:myName==='Ashu'?'Nasu':'Ashu'});}
-$('create').onclick=()=>startRoom(true);$('showJoin').onclick=()=>show('joinBox',true);$('join').onclick=()=>{const v=$('roomInput').value.trim();if(v.length!==6){alert('Enter the 6-letter room code');return}startRoom(false,v)};$('truth').onclick=()=>choose('TRUTH');$('dare').onclick=()=>choose('DARE');$('sendAnswer').onclick=async()=>{const answer=$('answer').value.trim();if(!answer||!roomRef)return;await roomRef.child('challenge').update({answer,answerBy:myName});$('answer').value=''};$('done').onclick=async()=>{if(!roomRef||!roomData)return;const scores=roomData.scores||{Ashu:0,Nasu:0};scores[myName]=(scores[myName]||0)+1;await roomRef.update({scores});$('done').disabled=true};$('skip').onclick=()=>choose(roomData?.challenge?.type==='TRUTH'?'TRUTH':'DARE');$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('copy').textContent='Copied!'}catch(e){alert('Room code: '+roomCode)}};$('leave').onclick=()=>{if(roomRef)roomRef.off();joined=false;show('game',false);show('setup',true);location.reload()};
-</script></body></html>
+<body class="flex flex-col justify-between items-center min-h-screen p-3 md:p-6 text-gray-800 relative select-none">
+
+    <!-- Background Hearts -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Header Navigation & Language Switcher -->
+    <header class="w-full max-w-md z-10 flex justify-between items-center mb-3 px-2">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl animate-pulse">💖</span>
+            <h1 class="title-font text-2xl font-bold text-white drop-shadow-md tracking-wide">ASHU NASU</h1>
+        </div>
+        
+        <!-- Language Switcher Button -->
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center space-x-1.5 bg-white/95 border border-rose-200 rounded-full px-3.5 py-1.5 shadow-md hover:bg-rose-50 transition text-xs font-bold text-rose-700">
+            <i class="fa-solid fa-language text-sm"></i>
+            <span id="currentLangText">EN / தமிழ்</span>
+        </button>
+    </header>
+
+    <!-- Alert / Toast Popup -->
+    <div id="toast" class="fixed top-4 z-50 transition-all duration-300 transform -translate-y-20 opacity-0 pointer-events-none max-w-xs w-full bg-rose-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 border border-rose-400">
+        <i id="toastIcon" class="fa-solid fa-heart text-xl text-rose-300"></i>
+        <p id="toastMessage" class="text-xs font-semibold leading-tight"></p>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="w-full max-w-md z-10 flex-grow flex flex-col justify-center my-auto">
+
+        <!-- LOBBY SCREEN -->
+        <div id="lobbyScreen" class="glass-card rounded-3xl p-6 text-center space-y-5 transition-all duration-300">
+            <div class="space-y-1">
+                <div class="inline-block bg-rose-100 p-4 rounded-full text-rose-500 mb-1">
+                    <i class="fa-solid fa-heart-circle-bolt text-4xl animate-bounce"></i>
+                </div>
+                <h2 class="title-font text-2xl font-bold text-rose-700" data-en="Couples Truth or Dare" data-ta="ஜோடி உண்மை அல்லது சவால்">Couples Truth or Dare</h2>
+                <p class="text-xs text-rose-500 font-medium" data-en="Play live together on two phones!" data-ta="இரண்டு போன்களில் நேரலையாக விளையாடுங்கள்!">Play live together on two phones!</p>
+            </div>
+
+            <!-- Player Selection: Ashu = Girl (👧🏻), Nasu = Boy (👦🏼) -->
+            <div class="bg-rose-50/90 p-4 rounded-2xl border border-rose-200 text-left">
+                <label class="block text-xs font-bold text-rose-700 mb-2 uppercase tracking-wider text-center" data-en="Select Your Character:" data-ta="உங்கள் கதாபாத்திரத்தை தேர்வு செய்யவும்:">Select Your Character:</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Ashu = Girl -->
+                    <button type="button" onclick="selectRole('ashu')" id="roleBtnAshu" class="py-3 px-3 rounded-xl border-2 border-rose-300 bg-white font-bold text-rose-600 hover:border-rose-500 transition flex items-center justify-center space-x-2 shadow-sm">
+                        <span class="text-2xl">👧🏻</span> <span>Ashu</span>
+                    </button>
+                    <!-- Nasu = Boy -->
+                    <button type="button" onclick="selectRole('nasu')" id="roleBtnNasu" class="py-3 px-3 rounded-xl border-2 border-rose-300 bg-white font-bold text-rose-600 hover:border-rose-500 transition flex items-center justify-center space-x-2 shadow-sm">
+                        <span class="text-2xl">👦🏼</span> <span>Nasu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Create / Join Actions -->
+            <div class="space-y-3">
+                <button id="createBtn" onclick="createRoom()" class="w-full py-3.5 btn-gradient-pink text-white font-bold rounded-2xl transition transform active:scale-95 text-base flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span data-en="Create New Room" data-ta="புதிய அறை உருவாக்கு">Create New Room</span>
+                </button>
+
+                <div class="flex items-center my-2">
+                    <div class="flex-grow border-t border-rose-200"></div>
+                    <span class="px-3 text-xs text-rose-400 font-bold uppercase" data-en="OR" data-ta="அல்லது">OR</span>
+                    <div class="flex-grow border-t border-rose-200"></div>
+                </div>
+
+                <!-- Join Input -->
+                <div class="flex space-x-2">
+                    <input type="text" id="roomCodeInput" maxlength="4" placeholder="4-DIGIT CODE" class="w-full px-4 py-3 rounded-2xl border border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-center font-black tracking-widest uppercase text-rose-700 bg-white placeholder-rose-300 text-sm">
+                    <button id="joinBtn" onclick="joinRoom()" class="px-5 py-3 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-2xl transition transform active:scale-95 text-sm whitespace-nowrap shadow-md">
+                        <span data-en="Join Room" data-ta="சேர்">Join Room</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div id="gameScreen" class="hidden space-y-4 transition-all duration-300">
+
+            <!-- Top Room Bar & Options -->
+            <div class="glass-card rounded-2xl p-3 px-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-wider text-rose-400 font-bold block" data-en="ROOM CODE" data-ta="அறை குறியீடு">ROOM CODE</span>
+                    <span id="displayRoomCode" class="font-black text-rose-700 text-xl tracking-widest">----</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="copyRoomCode()" class="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold rounded-xl transition flex items-center space-x-1 shadow-sm">
+                        <i class="fa-solid fa-copy"></i>
+                        <span data-en="Copy" data-ta="நகலெடு">Copy</span>
+                    </button>
+                    <button onclick="leaveRoom()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-bold rounded-xl transition" title="Leave">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scoreboard Cards (Ashu = Girl 👧🏻, Nasu = Boy 👦🏼) -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Ashu Card -->
+                <div id="cardAshu" class="glass-card rounded-2xl p-3 text-center border-2 border-transparent transition-all">
+                    <div class="flex items-center justify-center space-x-1 mb-1">
+                        <span class="text-xl">👧🏻</span>
+                        <span class="font-bold text-rose-800 text-sm">Ashu</span>
+                        <span id="statusAshu" class="w-2.5 h-2.5 rounded-full bg-gray-300 inline-block ml-1" title="Offline"></span>
+                    </div>
+                    <div class="text-[11px] text-rose-500 font-medium" data-en="Points" data-ta="புள்ளிகள்">Points</div>
+                    <div id="pointsAshu" class="text-2xl font-black text-rose-600">0</div>
+                </div>
+
+                <!-- Nasu Card -->
+                <div id="cardNasu" class="glass-card rounded-2xl p-3 text-center border-2 border-transparent transition-all">
+                    <div class="flex items-center justify-center space-x-1 mb-1">
+                        <span class="text-xl">👦🏼</span>
+                        <span class="font-bold text-rose-800 text-sm">Nasu</span>
+                        <span id="statusNasu" class="w-2.5 h-2.5 rounded-full bg-gray-300 inline-block ml-1" title="Offline"></span>
+                    </div>
+                    <div class="text-[11px] text-rose-500 font-medium" data-en="Points" data-ta="புள்ளிகள்">Points</div>
+                    <div id="pointsNasu" class="text-2xl font-black text-rose-600">0</div>
+                </div>
+            </div>
+
+            <!-- Live Status / Turn Banner -->
+            <div id="turnBanner" class="bg-rose-500 text-white py-2.5 px-4 rounded-2xl text-center font-bold text-xs tracking-wide shadow-md flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-heart animate-pulse"></i>
+                <span id="turnText" data-en="Waiting for partner to join..." data-ta="இணை பயன்பாட்டாளர் சேரும் வரை காத்திருக்கிறது...">Waiting for partner to join...</span>
+            </div>
+
+            <!-- MAIN CHALLENGE CARD AREA -->
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+                
+                <!-- Category Choice Buttons (Truth vs Dare) -->
+                <div id="actionChoiceGroup" class="grid grid-cols-2 gap-3">
+                    <button onclick="selectCategory('truth')" id="btnTruth" class="py-4 rounded-2xl btn-gradient-pink text-white font-black text-lg tracking-wide transition transform active:scale-95 shadow-md flex flex-col items-center">
+                        <span class="text-xs font-normal uppercase text-rose-100" data-en="Pick a" data-ta="தேர்வு செய்">Pick a</span>
+                        <span data-en="TRUTH 🤫" data-ta="உண்மை 🤫">TRUTH 🤫</span>
+                    </button>
+                    <button onclick="selectCategory('dare')" id="btnDare" class="py-4 rounded-2xl btn-gradient-purple text-white font-black text-lg tracking-wide transition transform active:scale-95 shadow-md flex flex-col items-center">
+                        <span class="text-xs font-normal uppercase text-purple-100" data-en="Pick a" data-ta="தேர்வு செய்">Pick a</span>
+                        <span data-en="DARE 🔥" data-ta="சவால் 🔥">DARE 🔥</span>
+                    </button>
+                </div>
+
+                <!-- Display Active Challenge Box -->
+                <div id="challengeBox" class="hidden bg-rose-50/90 border border-rose-200 rounded-2xl p-4 text-center space-y-2 relative">
+                    <span id="challengeTypeBadge" class="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider text-white bg-rose-500 mb-1">
+                        TRUTH
+                    </span>
+                    <p id="challengeText" class="text-base font-bold text-rose-900 leading-snug">
+                        ...
+                    </p>
+                    <button onclick="generateRandomChallenge()" id="rerollBtn" class="mt-2 text-xs font-bold text-rose-500 hover:text-rose-700 flex items-center justify-center space-x-1 mx-auto pt-1">
+                        <i class="fa-solid fa-arrows-rotate text-xs"></i>
+                        <span data-en="Change Question" data-ta="கேள்வியை மாற்று">Change Question</span>
+                    </button>
+                </div>
+
+                <!-- Answer Input Area -->
+                <div id="answerSection" class="hidden space-y-3">
+                    <textarea id="answerInput" rows="2" placeholder="Type your response here..." class="w-full p-3 rounded-xl border border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-sm text-rose-900 bg-white placeholder-rose-300 resize-none"></textarea>
+                    
+                    <button onclick="sendAnswer()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition transform active:scale-95 text-sm flex items-center justify-center space-x-2 shadow-md">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-en="Send Answer to Partner" data-ta="துணைவருக்கு அனுப்பு">Send Answer to Partner</span>
+                    </button>
+                </div>
+
+                <!-- Received Partner's Live Answer Box -->
+                <div id="receivedAnswerBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-600 block" data-en="PARTNER'S RESPONSE" data-ta="இணைவரின் பதில்">PARTNER'S RESPONSE</span>
+                    <p id="receivedAnswerText" class="text-base font-bold text-emerald-900 italic">
+                        "..."
+                    </p>
+                    <button onclick="completeTurn()" class="mt-2 w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                        <span data-en="Complete Turn (+10 Pts)" data-ta="சுற்றை முடி (+10 புள்ளிகள்)">Complete Turn (+10 Pts)</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-md z-10 text-center py-2">
+        <p class="text-[11px] text-white/90 font-medium drop-shadow">
+            Made with ❤️ for <span class="font-bold text-white">Ashu & Nasu</span> · Live Couples Edition
+        </p>
+    </footer>
+
+    <!-- Firebase SDKs (Compat v9 format) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Realtime Database Configuration
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "AIzaSyDummyKeyForAshuNasuWebsite",
+            authDomain: "ashu-nasu-game.firebaseapp.com",
+            databaseURL: "https://ashu-nasu-game-default-rtdb.firebaseio.com",
+            projectId: "ashu-nasu-game",
+            storageBucket: "ashu-nasu-game.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        // App Global State
+        window.currentLang = 'en';
+        window.myRole = '';
+        window.roomCode = '';
+        window.activeCategory = '';
+        window.roomRef = null;
+        let isAuthReady = false;
+
+        // Truth & Dare Questions (English + Tamil)
+        const QUESTIONS = {
+            truth: [
+                { en: "What was your very first impression of me when we met?", ta: "நாம் முதன்முதலில் சந்தித்தபோது என்னைப்பற்றி நீங்கள் என்ன நினைத்தீர்கள்?" },
+                { en: "What was the exact moment you fell in love with me?", ta: "எந்த தருணத்தில் நீங்கள் என்னைக் காதலிக்கத் தொடங்கினீர்கள்?" },
+                { en: "What is your favorite romantic memory of us together?", ta: "நம் இருவரின் ரொமாண்டிக் நினைவுகளில் உங்களுக்கு மிகவும் பிடித்தது எது?" },
+                { en: "What is one cute habit of mine that you secretly love?", ta: "எனது எந்த அழகான பழக்கத்தை நீங்கள் ரகசியமாக விரும்புகிறீர்கள்?" },
+                { en: "If we could go on a dream romantic date right now, where would we go?", ta: "இப்போது நாம் ஒரு கனவு ரொமாண்டிக் டேட் செல்வதானால் எங்கே செல்வோம்?" },
+                { en: "What song always reminds you of me?", ta: "எந்தப் பாடல் எப்போதும் உங்களுக்கு என் நினைவை தருகிறது?" },
+                { en: "What is one small thing I do that makes your heart melt?", ta: "நான் செய்யும் எந்த ஒரு சிறிய விஷயம் உங்கள் மனதை உருக வைக்கும்?" }
+            ],
+            dare: [
+                { en: "Look into my eyes for 30 seconds without blinking or smiling!", ta: "30 வினாடிகள் என் கண்களைப் பார்த்து சிரிக்காமல் இருங்கள்!" },
+                { en: "Give me a gentle kiss on my cheek and tell me why you love me.", ta: "என் கன்னத்தில் முத்தமிட்டு நீங்கள் என்னை ஏன் விரும்புகிறீர்கள் என்று சொல்லுங்கள்." },
+                { en: "Sing 2 lines of your favorite romantic song for me right now!", ta: "எனக்காக உங்களுக்கு பிடித்த காதல் பாடலின் 2 வரிகளை பாடுங்கள்!" },
+                { en: "Give me a warm 10-second hug right now!", ta: "இப்போது என்னை 10 வினாடிகள் அன்பாக கட்டிப்பிடியுங்கள்!" },
+                { en: "Whisper a sweet secret compliment into my ear.", ta: "என் காதில் ஒரு இனிமையான ரகசிய பாராட்டை மெதுவாக சொல்லுங்கள்." },
+                { en: "Hold my hand and say 3 things you are grateful for about us.", ta: "என் கையைப் பிடித்து நம்மைப் பற்றி நீங்கள் நன்றியுடன் இருக்கும் 3 விஷயங்களைச் சொல்லுங்கள்." }
+            ]
+        };
+
+        // Authenticate Anonymously immediately on load
+        auth
